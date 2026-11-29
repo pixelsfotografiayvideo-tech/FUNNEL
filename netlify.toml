@@ -9,3 +9,33 @@
   for = "/.netlify/functions/*"
   [headers.values]
     Cache-Control = "no-store"
+
+# ═══ Reuniones dinámicas (agregado) ═══
+# Todas las direcciones /reunion/<codigo> muestran la misma plantilla
+[[redirects]]
+  from = "/reunion/*"
+  to = "/reunion/index.html"
+  status = 200
+
+# El manual y el script de la planilla viven en el repo, no en la web
+[[redirects]]
+  from = "/reuniones/*"
+  to = "/reunion/index.html"
+  status = 404
+  force = true
+
+# Las reuniones no aparecen en Google y el código del cliente no viaja a otros sitios
+[[headers]]
+  for = "/reunion/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
+# El panel es privado
+[[headers]]
+  for = "/panel-reuniones/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
