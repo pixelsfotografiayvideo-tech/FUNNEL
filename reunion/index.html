@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Reunión · Marcos Reyes Fotografía · Bodas</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reunion/reunion.css?v=1">
+<script src="/reunion/config.js?v=1" defer></script>
+<script src="/reunion/reunion.js?v=1" defer></script>
+</head>
+<body class="cargando">
+
+<!-- Mientras carga, o si el link no existe -->
+<div class="estado" id="estado" role="status">
+  <p class="hero-eyebrow">Marcos Reyes Fotografía · Bodas</p>
+  <div class="estado-linea"></div>
+  <p class="estado-texto" id="estadoTexto">Preparando tu página…</p>
+</div>
+
+<div id="contenido">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">Marcos Reyes Fotografía · Bodas</p>
+  <h1 class="hero-name">Hola,<br><em id="rNombre"></em></h1>
+  <p class="hero-tagline">Reunión de planificación · Boda</p>
+  <div class="hero-divider"></div>
+  <p class="hero-greeting">Preparamos esta página para que lleguen a nuestra reunión con todo listo y podamos aprovechar cada minuto juntos.</p>
+  <div class="hero-scroll"><div class="scroll-line"></div>SEGUÍ LEYENDO</div>
+</section>
+
+<!-- DATOS DE LA REUNIÓN -->
+<div class="section reveal">
+  <p class="section-label">La reunión</p>
+  <h2 class="section-title">Todo lo que<br>necesitás <em>saber</em></h2>
+  <div class="reunion-card">
+    <div class="reunion-detail">
+      <div class="reunion-icon">⏰</div>
+      <div>
+        <div class="reunion-detail-label">Cuándo</div>
+        <div class="reunion-detail-value" id="rCuando"></div>
+      </div>
+    </div>
+    <div class="reunion-detail">
+      <div class="reunion-icon">📍</div>
+      <div>
+        <div class="reunion-detail-label">Lugar</div>
+        <div class="reunion-detail-value" id="rLugar"></div>
+        <div class="reunion-detail-sub" id="rDireccion" hidden></div>
+        <a class="zoom-link" id="rBoton" href="#" target="_blank" rel="noopener" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="rBotonTexto">UNIRSE A ZOOM</span>
+        </a>
+      </div>
+    </div>
+    <div class="reunion-detail">
+      <div class="reunion-icon">☕</div>
+      <div>
+        <div class="reunion-detail-label">Consejo</div>
+        <div class="reunion-detail-value">Mientras llega el gran día…</div>
+        <div class="reunion-detail-sub">Queremos conocer un poco más sobre ustedes, su historia, sus ideas y todo lo que están soñando para su boda. Tómense su tiempo y respondan con total libertad; no hay respuestas correctas ni incorrectas. ❤️</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep reveal"></div>
+
+<!-- FORMULARIO -->
+<div class="form-section reveal">
+  <p class="section-label">Antes de la reunión</p>
+  <h2 class="section-title">Esperamos tu<br><em>encuesta</em></h2>
+  <p class="form-intro">
+    Completen cada pregunta y al final hagan clic en el botón verde: me llega todo ordenado por WhatsApp. Lo que escriban queda guardado en este dispositivo, así que pueden cortar y seguir después.
+  </p>
+
+  <!-- NOVIA -->
+  <div class="q-group">
+    <div class="q-group-title"><span class="q-group-emoji">👰</span> Sobre la novia</div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">1</div><div class="q-label">Nombre completo de la novia<span class="required-star">*</span></div></div>
+      <input class="q-input" id="q1" type="text" placeholder="Ej: Marianela Fernández…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">2</div><div class="q-label">¿A qué se dedica?</div></div>
+      <input class="q-input" id="q2" type="text" placeholder="Ej: docente, enfermera, trabaja en administración, estudiante…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">3</div><div class="q-label">Color del vestido</div></div>
+      <input class="q-input" id="q3" type="text" placeholder="Ej: blanco marfil, champagne, blanco con detalles nude…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">4</div><div class="q-label">¿Ya tiene elegido el vestido o todavía está buscando?</div></div>
+      <input class="q-input" id="q4" type="text" placeholder="Ej: sí, ya lo compré y es espectacular / todavía estamos probando opciones…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">5</div><div class="q-label">Artista o género musical favorito de la novia</div></div>
+      <input class="q-input" id="q5" type="text" placeholder="Ej: Coldplay, cumbia, pop en español, jazz, Tini…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">6</div><div class="q-label">¿Hay alguna canción que sí o sí tenga que sonar ese día?</div></div>
+      <input class="q-input" id="q6" type="text" placeholder="Ej: 'Perfect' de Ed Sheeran — https://youtu.be/... / todavía no lo decidimos" />
+    </div>
+  </div>
+
+  <!-- NOVIO -->
+  <div class="q-group">
+    <div class="q-group-title"><span class="q-group-emoji">🤵</span> Sobre el novio</div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">7</div><div class="q-label">Nombre completo del novio</div></div>
+      <input class="q-input" id="q7" type="text" placeholder="Ej: Matías Rodríguez…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">8</div><div class="q-label">¿A qué se dedica?</div></div>
+      <input class="q-input" id="q8" type="text" placeholder="Ej: contador, mecánico, trabaja en construcción, ingeniero…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">9</div><div class="q-label">Color del traje</div></div>
+      <input class="q-input" id="q9" type="text" placeholder="Ej: azul marino, negro, gris oxford, beige…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">10</div><div class="q-label">¿Ya tiene elegido el traje o todavía está definiéndolo?</div></div>
+      <input class="q-input" id="q10" type="text" placeholder="Ej: sí, ya lo tiene / todavía estamos viendo opciones / va a alquilarlo…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">11</div><div class="q-label">Artista o género musical favorito del novio</div></div>
+      <input class="q-input" id="q11" type="text" placeholder="Ej: rock nacional, reggaeton, cumbia, Soda Stereo, electrónica…" />
+    </div>
+  </div>
+
+  <!-- SOBRE USTEDES -->
+  <div class="q-group">
+    <div class="q-group-title"><span class="q-group-emoji">❤️</span> Sobre ustedes</div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">12</div><div class="q-label">¿Cómo se conocieron?</div></div>
+      <input class="q-input" id="q12" type="text" placeholder="Ej: en el trabajo, por Tinder, de chicos en el barrio, en la facultad…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">13</div><div class="q-label">¿Hace cuánto están juntos?</div></div>
+      <input class="q-input" id="q13" type="text" placeholder="Ej: 3 años, desde 2018, casi 7 años…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">14</div><div class="q-label">¿Tienen mascotas?</div></div>
+      <input class="q-input" id="q14" type="text" placeholder="Ej: sí, dos gatos y un perro / no, por ahora no…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">15</div><div class="q-label">¿Cómo está compuesta la familia?</div></div>
+      <input class="q-input" id="q15" type="text" placeholder="Ej: padres de ambos, hermanos, hijos de una relación anterior, abuelos que van a estar…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">16</div><div class="q-label">¿Cuál será la temática o estilo de la boda?</div></div>
+      <input class="q-input" id="q16" type="text" placeholder="Ej: campestre, clásica, boho, industrial, sin temática definida, íntima…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top"><div class="q-num">17</div><div class="q-label">¿Tienen alguna tradición, detalle o sorpresa especial planeada?</div></div>
+      <input class="q-input" id="q17" type="text" placeholder="Ej: una sorpresa musical del novio, fuegos artificiales, algo especial con los hijos, show de magia…" />
+    </div>
+  </div>
+</div>
+
+<div class="section-sep reveal"></div>
+
+<!-- PREGUNTAS PROFUNDAS -->
+<div class="form-section reveal">
+  <p class="section-label">Conociendo su boda</p>
+  <h2 class="section-title">Los detalles que hacen<br>única su <em>historia</em></h2>
+  <p class="form-intro">
+    Estas respuestas son las que más nos ayudan a entenderlos y a hacer nuestro trabajo de la mejor manera posible. Tómense el tiempo para pensarlas — lo que escriban acá hace toda la diferencia.
+  </p>
+
+  <div class="q-group">
+
+    <div class="q-field deep">
+      <div class="q-field-top"><div class="q-num">18</div><div class="q-label">¿Qué es lo que más ilusión les hace de la boda?</div></div>
+      <textarea class="q-textarea" id="q18" placeholder="Ej: el momento en que se ven al altar, el baile, la celebración con la familia, ver a los padres emocionados…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top"><div class="q-num">19</div><div class="q-label">¿Qué es lo que más les preocupa o genera nervios?</div></div>
+      <textarea class="q-textarea" id="q19" placeholder="Ej: que la logística no salga bien, los nervios del momento, que no alcance el tiempo para las fotos, el clima…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top"><div class="q-num">20</div><div class="q-label">¿Qué es lo más importante al elegir un fotógrafo?</div></div>
+      <textarea class="q-textarea" id="q20" placeholder="Ej: que sea discreto y no interrumpa los momentos, calidad de edición, que capture emociones reales, puntualidad…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top"><div class="q-num">21</div><div class="q-label">¿Vieron alguna boda cuyas fotos les hayan encantado? ¿Qué fue lo que les gustó?</div></div>
+      <textarea class="q-textarea" id="q21" placeholder="Ej: sí, la de una amiga — me encantó cómo capturó las miradas / vi un álbum en Instagram con mucha luz natural y se me llenaron los ojos de lágrimas…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top"><div class="q-num">22</div><div class="q-label">Cuando vean estas fotos dentro de 20 años, ¿qué les gustaría recordar o sentir?</div></div>
+      <textarea class="q-textarea" id="q22" placeholder="Ej: que revivan exactamente ese momento, que se emocionen igual que ese día, que sus hijos puedan verlas y entender lo que vivieron…"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTÓN ENVIAR -->
+<div class="send-wrap reveal">
+  <p class="send-note">
+    Al hacer clic vas a abrir WhatsApp con todas tus respuestas ordenadas.<br>
+    Solo confirmá el envío y listo, me llega todo directamente. 🙌
+  </p>
+  <button class="send-btn" id="enviar" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    ENVIAR RESPUESTAS A PIXELS
+  </button>
+</div>
+
+<!-- CIERRE -->
+<div class="cierre reveal">
+  <p class="cierre-quote">"Las bodas se viven una sola vez… pero se recuerdan para siempre."</p>
+  <p class="cierre-firma">Con cariño, <strong>Marcos Reyes</strong> · Fotografía &amp; Video</p>
+</div>
+</div>
+
+<noscript><p style="text-align:center;padding:40px">Esta página necesita JavaScript.</p></noscript>
+</body>
+</html>
