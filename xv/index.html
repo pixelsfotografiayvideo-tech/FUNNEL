@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reunión · XV Años · Marcos Reyes Fotografía</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #0f0f0f;
+    --dark2: #181818;
+    --dark3: #222222;
+    --white: #ffffff;
+    --gold: #c9a96e;
+    --gold-light: #e2c9a0;
+    --gray: rgba(255,255,255,0.45);
+    --line: rgba(255,255,255,0.08);
+    --line-focus: rgba(201,169,110,0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.5;
+  }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    opacity: 0.6;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px; height: 60px;
+    background: linear-gradient(to top, transparent, var(--gold));
+    opacity: 0.6;
+  }
+  .hero-glow {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(201,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 18vw, 180px);
+    font-weight: 300; line-height: 0.88; letter-spacing: -2px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.25s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--gold-light); }
+  .hero-tagline {
+    margin-top: 28px; font-size: 12px; font-weight: 300;
+    letter-spacing: 5px; text-transform: uppercase; color: var(--gray);
+    opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-divider {
+    width: 40px; height: 1px; background: var(--gold); margin: 36px auto;
+    opacity: 0; animation: fadeUp 0.9s ease 0.55s forwards;
+  }
+  .hero-greeting {
+    max-width: 480px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 300; font-style: italic; line-height: 1.65;
+    color: rgba(255,255,255,0.75);
+    opacity: 0; animation: fadeUp 0.9s ease 0.65s forwards;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 9px; letter-spacing: 3px; color: var(--gray);
+    opacity: 0; animation: fadeUp 1s ease 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ═══ REUNION CARD ═══ */
+  .section { padding: 80px 24px; max-width: 760px; margin: 0 auto; }
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 56px); font-weight: 400;
+    line-height: 1.05; margin-bottom: 40px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .reunion-card {
+    background: var(--dark2); border: 1px solid var(--line);
+    padding: 40px; position: relative; overflow: hidden;
+  }
+  .reunion-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .reunion-detail {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .reunion-detail:last-child { border-bottom: none; }
+  .reunion-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .reunion-detail-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .reunion-detail-value { font-size: 16px; font-weight: 500; line-height: 1.4; }
+  .reunion-detail-sub { font-size: 12px; font-weight: 300; color: var(--gray); margin-top: 4px; }
+  .zoom-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 10px; padding: 10px 20px;
+    background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.35);
+    color: var(--gold-light); text-decoration: none;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .zoom-link:hover { background: rgba(201,169,110,0.2); border-color: var(--gold-light); }
+
+  /* ═══ FORM ═══ */
+  .form-section { padding: 80px 24px; max-width: 760px; margin: 0 auto; }
+  .form-intro {
+    font-size: 14px; font-weight: 300; line-height: 1.8;
+    color: rgba(255,255,255,0.65); margin-bottom: 48px;
+    border-left: 2px solid var(--gold); padding-left: 20px;
+  }
+  .q-group { margin-bottom: 48px; }
+  .q-group-title {
+    font-size: 9px; font-weight: 700; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+
+  /* Question field */
+  .q-field {
+    margin-bottom: 16px;
+    background: var(--dark2);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+    padding: 20px 20px 16px;
+  }
+  .q-field:focus-within { border-color: var(--line-focus); }
+
+  .q-field-top {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px;
+  }
+  .q-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; font-style: italic;
+    color: var(--gold); line-height: 1; min-width: 28px; padding-top: 2px;
+  }
+  .q-field.deep .q-num { color: var(--gold-light); }
+  .q-field.deep { background: rgba(201,169,110,0.04); border-color: rgba(201,169,110,0.1); }
+  .q-field.deep:focus-within { border-color: rgba(201,169,110,0.4); }
+
+  .q-label {
+    font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.88); line-height: 1.5; padding-top: 3px;
+  }
+
+  /* input / textarea */
+  .q-input, .q-textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 300;
+    padding: 11px 14px; outline: none; resize: none;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 0;
+  }
+  .q-input::placeholder, .q-textarea::placeholder {
+    color: rgba(255,255,255,0.25); font-style: italic;
+  }
+  .q-input:focus, .q-textarea:focus {
+    border-color: rgba(201,169,110,0.45);
+    background: rgba(255,255,255,0.06);
+  }
+  .q-textarea { min-height: 72px; line-height: 1.6; }
+
+  /* ═══ SEND BUTTON ═══ */
+  .send-wrap {
+    max-width: 760px; margin: 0 auto;
+    padding: 0 24px 60px;
+    text-align: center;
+  }
+  .send-note {
+    font-size: 12px; font-weight: 300; color: var(--gray);
+    margin-bottom: 24px; line-height: 1.7;
+  }
+  .send-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 40px;
+    background: #25d366;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.25s, transform 0.15s;
+    position: relative; overflow: hidden;
+  }
+  .send-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .send-btn:active { transform: translateY(0); }
+  .send-btn svg { flex-shrink: 0; }
+
+  /* validation */
+  .q-input.error, .q-textarea.error { border-color: rgba(255,80,80,0.6) !important; }
+  .required-star { color: #ff6b6b; margin-left: 3px; }
+
+  /* ═══ CIERRE ═══ */
+  .cierre {
+    text-align: center; padding: 60px 24px 100px; position: relative;
+  }
+  .cierre::before {
+    content: ''; display: block; width: 40px; height: 1px;
+    background: var(--gold); margin: 0 auto 40px;
+  }
+  .cierre-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 38px); font-weight: 300; font-style: italic;
+    color: rgba(255,255,255,0.65); line-height: 1.45;
+    max-width: 500px; margin: 0 auto 32px;
+  }
+  .cierre-firma { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 300; color: var(--gray); }
+  .cierre-firma strong { font-weight: 700; color: var(--gold); }
+
+  .section-sep { width: 100%; max-width: 760px; margin: 0 auto; height: 1px; background: var(--line); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    .reunion-card { padding: 24px 16px; }
+    .section, .form-section { padding: 60px 16px; }
+    .send-wrap { padding: 0 16px 60px; }
+    .hero { padding: 100px 20px 60px; }
+    .send-btn { padding: 16px 24px; font-size: 11px; }
+  }
+
+  /* ═══ CARGA Y ESTADOS (reuniones dinámicas) ═══ */
+  [hidden] { display: none !important; }
+  .estado { min-height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  .estado .hero-eyebrow { opacity: 1; animation: none; }
+  .estado-linea { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); margin-bottom: 28px; animation: scrollPulse 1.6s ease-in-out infinite; }
+  .estado-texto { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 4vw, 32px); font-style: italic; font-weight: 300; color: rgba(255,255,255,0.75); max-width: 460px; line-height: 1.5; }
+  body.cargando .estado, body.sin-datos .estado { display: flex; }
+  body.cargando #contenido, body.sin-datos #contenido { display: none; }
+  body.sin-datos .estado-linea { animation: none; opacity: 0.5; }
+  .send-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .send-ok { margin-top: 16px; font-size: 12px; color: var(--gold-light); min-height: 18px; }
+</style>
+<script src="/reunion/config.js?v=1" defer></script>
+<script src="/xv/xv.js?v=1" defer></script>
+</head>
+<body class="cargando">
+
+<div class="estado" id="estado" role="status">
+  <p class="hero-eyebrow">Marcos Reyes Fotografía · XV Años</p>
+  <div class="estado-linea"></div>
+  <p class="estado-texto" id="estadoTexto">Preparando tu página…</p>
+</div>
+
+<div id="contenido">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">Marcos Reyes Fotografía · XV Años</p>
+  <h1 class="hero-name">Hola,<br><em id="rNombre"></em></h1>
+  <p class="hero-tagline">Reunión de planificación · Pre-Quince</p>
+  <div class="hero-divider"></div>
+  <p class="hero-greeting">Preparé esta página para que llegues a nuestra reunión con todo listo y podamos aprovechar cada minuto juntos.</p>
+  <div class="hero-scroll"><div class="scroll-line"></div>SEGUÍ LEYENDO</div>
+</section>
+
+<!-- DATOS DE LA REUNIÓN -->
+<div class="section reveal">
+  <p class="section-label">La reunión</p>
+  <h2 class="section-title">Todo lo que<br>necesitás <em>saber</em></h2>
+  <div class="reunion-card">
+    <div class="reunion-detail">
+      <div class="reunion-icon">⏰</div>
+      <div>
+        <div class="reunion-detail-label">Cuándo</div>
+        <div class="reunion-detail-value" id="rCuando"></div>
+      </div>
+    </div>
+    <div class="reunion-detail">
+      <div class="reunion-icon">📍</div>
+      <div>
+        <div class="reunion-detail-label">Dónde</div>
+        <div class="reunion-detail-value" id="rLugar"></div>
+        <div class="reunion-detail-sub" id="rDireccion" hidden></div>
+        <a class="zoom-link" id="rBoton" href="#" target="_blank" rel="noopener" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="rBotonTexto">UNIRSE A ZOOM</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section-sep reveal"></div>
+
+<!-- FORMULARIO PARTE 1 -->
+<div class="form-section reveal">
+  <p class="section-label">Antes de la reunión</p>
+  <h2 class="section-title">Esperamos tu<br><em>encuesta</em></h2>
+  <p class="form-intro">
+    Completen cada pregunta y al final hacé clic en el botón verde — me va a llegar todo ordenado por WhatsApp. ¡No hay respuestas incorrectas!
+  </p>
+
+  <div class="q-group">
+    <div class="q-group-title">Sobre la quinceañera y la familia</div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">1</div>
+        <div class="q-label">Nombre de la quinceañera<span class="required-star">*</span></div>
+      </div>
+      <input class="q-input" id="q1" type="text" placeholder="Ej: Valentina, Sofía, Agustina…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">2</div>
+        <div class="q-label">Nombre de mamá y papá</div>
+      </div>
+      <input class="q-input" id="q2" type="text" placeholder="Ej: María y Rodrigo, Ana y Carlos…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">3</div>
+        <div class="q-label">¿Cómo está compuesta la familia?</div>
+      </div>
+      <input class="q-input" id="q3" type="text" placeholder="Ej: somos 4, tiene 2 hermanos menores y una abuela que vive con nosotros…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">4</div>
+        <div class="q-label">¿Tienen mascotas?</div>
+      </div>
+      <input class="q-input" id="q4" type="text" placeholder="Ej: sí, un perro labrador llamado Fito / no tenemos" />
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-title">Sobre la fiesta</div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">5</div>
+        <div class="q-label">Color del vestido</div>
+      </div>
+      <input class="q-input" id="q5" type="text" placeholder="Ej: rosa palo, azul noche, dorado, blanco con detalles lila…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">6</div>
+        <div class="q-label">Temática de la fiesta</div>
+      </div>
+      <input class="q-input" id="q6" type="text" placeholder="Ej: París, jardín encantado, Hollywood, sin temática definida aún…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">7</div>
+        <div class="q-label">Artista o género musical favorito de la quinceañera</div>
+      </div>
+      <input class="q-input" id="q7" type="text" placeholder="Ej: Taylor Swift, reggaeton, cumbia, Bad Bunny, pop en español…" />
+    </div>
+
+    <div class="q-field">
+      <div class="q-field-top">
+        <div class="q-num">8</div>
+        <div class="q-label">¿Hay alguna canción que sí o sí tenga que estar?</div>
+      </div>
+      <input class="q-input" id="q8" type="text" placeholder="Ej: 'Perfect' de Ed Sheeran — https://youtu.be/... / todavía no lo decidimos" />
+    </div>
+  </div>
+</div>
+
+<div class="section-sep reveal"></div>
+
+<!-- FORMULARIO PARTE 2 — PREGUNTAS PROFUNDAS -->
+<div class="form-section reveal">
+  <p class="section-label">Lo más importante</p>
+  <h2 class="section-title">Los detalles que<br>hacen única tu <em>noche</em></h2>
+  <p class="form-intro">
+    Estas respuestas me ayudan a entenderte de verdad y hacer mi trabajo mucho mejor. Tomátelo con calma, escribí lo primero que te salga del corazón.
+  </p>
+
+  <div class="q-group">
+
+    <div class="q-field deep">
+      <div class="q-field-top">
+        <div class="q-num">9</div>
+        <div class="q-label">¿Qué es lo que más ilusión les hace de esta fiesta?</div>
+      </div>
+      <textarea class="q-textarea" id="q9" placeholder="Ej: el vals, la entrada de la quince, el momento de las velas con la familia, el after con las amigas…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top">
+        <div class="q-num">10</div>
+        <div class="q-label">¿Qué es lo que más les preocupa o genera nervios?</div>
+      </div>
+      <textarea class="q-textarea" id="q10" placeholder="Ej: que el tiempo no alcance, que las fotos no salgan naturales, los nervios de la quince, la logística del salón…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top">
+        <div class="q-num">11</div>
+        <div class="q-label">¿Qué es lo más importante al elegir un fotógrafo?</div>
+      </div>
+      <textarea class="q-textarea" id="q11" placeholder="Ej: que sea discreto, que la quince se sienta cómoda, calidad de edición, que capture momentos espontáneos…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top">
+        <div class="q-num">12</div>
+        <div class="q-label">¿Fueron a una fiesta de 15 que les haya encantado? ¿Qué fue lo mejor?</div>
+      </div>
+      <textarea class="q-textarea" id="q12" placeholder="Ej: sí, la de mi sobrina — me encantó el video resumen / nunca fui a una pero vi una galería en Instagram que me enamoró…"></textarea>
+    </div>
+
+    <div class="q-field deep">
+      <div class="q-field-top">
+        <div class="q-num">13</div>
+        <div class="q-label">Dentro de 10 años, al ver las fotos… ¿qué les gustaría sentir?</div>
+      </div>
+      <textarea class="q-textarea" id="q13" placeholder="Ej: que revivan exactamente ese día, que se emocionen igual que ese momento, que la familia se reúna a verlas juntos…"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTÓN ENVIAR -->
+<div class="send-wrap reveal">
+  <p class="send-note">
+    Al hacer clic vas a abrir WhatsApp con todas tus respuestas ordenadas.<br>
+    Solo confirmá el envío y listo — me llega todo a mí directamente. 🙌
+  </p>
+  <button class="send-btn" id="enviar" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    ENVIAR RESPUESTAS A PIXELS
+  </button>
+</div>
+
+<!-- CIERRE -->
+<div class="cierre reveal">
+  <p class="cierre-quote">"Los XV se viven una sola vez… pero se recuerdan para siempre."</p>
+  <p class="cierre-firma">Con cariño, <strong>Marcos Reyes</strong> · Fotografía &amp; Video</p>
+</div>
+
+</div>
+
+<noscript><p style="text-align:center;padding:40px">Esta página necesita JavaScript.</p></noscript>
+</body>
+</html>
+
