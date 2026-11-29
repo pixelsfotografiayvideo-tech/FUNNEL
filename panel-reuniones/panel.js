@@ -81,6 +81,7 @@
       s.textContent = [r.cuando || 'Sin fecha', r.modalidad === 'Presencial' ? (r.lugar || 'Presencial') : 'Zoom'].join(' · ');
       izq.appendChild(n); izq.appendChild(s);
       var chips = document.createElement('div'); chips.className = 'chips';
+      if (r.tipo === 'XV') chips.appendChild(chip('XV', ''));
       if (r.estado === 'Pausada') chips.appendChild(chip('Pausada', 'pausa'));
       chips.appendChild(r.respondio ? chip('Respondió', 'ok') : chip('Sin respuestas', ''));
       b.appendChild(izq); b.appendChild(chips);
@@ -102,8 +103,10 @@
     actual = r || null;
     var f = $('fReunion');
     f.reset();
+    Array.prototype.forEach.call(f.querySelectorAll('input[name=tipo]'), function (i) { i.disabled = !!r; });
     $('formTitulo').innerHTML = r ? 'Editar <em>reunión</em>' : 'Nueva <em>reunión</em>';
     if (r) {
+      f.querySelector('input[name=tipo][value="' + (r.tipo || 'Boda') + '"]').checked = true;
       f.nombre.value = r.nombre;
       f.fecha.value = r.fecha;
       f.hora.value = /^\d{1,2}:\d{2}$/.test(r.hora) ? r.hora.padStart(5, '0') : '';
@@ -144,6 +147,7 @@
 
     var datos = {
       codigo: actual ? actual.codigo : '',
+      tipo: actual ? (actual.tipo || 'Boda') : f.querySelector('input[name=tipo]:checked').value,
       nombre: f.nombre.value.trim(),
       fecha: f.fecha.value,
       hora: f.hora.value,

@@ -51,6 +51,14 @@
   <h1 class="titulo" id="formTitulo">Nueva <em>reunión</em></h1>
 
   <form id="fReunion" class="tarjeta" novalidate>
+    <div class="campo">
+      <span>Tipo de reunión</span>
+      <div class="opciones" role="radiogroup">
+        <label><input type="radio" name="tipo" value="Boda" checked> Boda</label>
+        <label><input type="radio" name="tipo" value="XV"> XV años</label>
+      </div>
+    </div>
+
     <label class="campo">
       <span>Nombre (aparece en "Hola, …")</span>
       <input name="nombre" type="text" placeholder="Ej: Lola" required maxlength="80">
