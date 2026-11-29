@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Panel privado: los datos solo llegan con la clave -->
+<title>Panel de reuniones · Pixels</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/panel-reuniones/panel.css?v=1">
+<script src="/reunion/config.js?v=1" defer></script>
+<script src="/panel-reuniones/panel.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <span class="top-marca">Pixels · <em>Reuniones</em></span>
+  <button class="link-btn" id="salir" type="button" hidden>Salir</button>
+</header>
+
+<!-- ENTRAR -->
+<main class="vista" id="vEntrar" hidden>
+  <h1 class="titulo">Entrar al <em>panel</em></h1>
+  <form id="fEntrar" class="tarjeta">
+    <label class="campo">
+      <span>Clave del panel</span>
+      <input id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxx-xxxx" required>
+    </label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="nota">Se pide una sola vez en este celular o compu.</p>
+  </form>
+</main>
+
+<!-- LISTA -->
+<main class="vista" id="vLista" hidden>
+  <div class="fila-titulo">
+    <h1 class="titulo">Reuniones</h1>
+    <button class="btn" id="nueva" type="button">+ Nueva</button>
+  </div>
+  <input class="buscar" id="buscar" type="search" placeholder="Buscar por nombre…">
+  <div id="lista"></div>
+</main>
+
+<!-- FORMULARIO -->
+<main class="vista" id="vForm" hidden>
+  <button class="link-btn volver" id="volver" type="button">← Volver</button>
+  <h1 class="titulo" id="formTitulo">Nueva <em>reunión</em></h1>
+
+  <form id="fReunion" class="tarjeta" novalidate>
+    <label class="campo">
+      <span>Nombre (aparece en "Hola, …")</span>
+      <input name="nombre" type="text" placeholder="Ej: Lola" required maxlength="80">
+    </label>
+
+    <div class="dos">
+      <label class="campo">
+        <span>Día</span>
+        <input name="fecha" type="date">
+      </label>
+      <label class="campo">
+        <span>Hora</span>
+        <input name="hora" type="time" step="300">
+      </label>
+    </div>
+
+    <div class="campo">
+      <span>Modalidad</span>
+      <div class="opciones" role="radiogroup">
+        <label><input type="radio" name="modalidad" value="Zoom" checked> Zoom</label>
+        <label><input type="radio" name="modalidad" value="Presencial"> Presencial</label>
+      </div>
+    </div>
+
+    <div id="bZoom">
+      <label class="campo">
+        <span>Link de Zoom</span>
+        <input name="zoom" type="url" inputmode="url" placeholder="https://us05web.zoom.us/j/…">
+      </label>
+    </div>
+
+    <div id="bPresencial" hidden>
+      <label class="campo">
+        <span>Lugar (aparece como "Reunión en …")</span>
+        <input name="lugar" type="text" placeholder="Ej: Café Habana">
+      </label>
+      <label class="campo">
+        <span>Dirección</span>
+        <input name="direccion" type="text" placeholder="Ej: Av. Colón 1234, Córdoba">
+      </label>
+    </div>
+
+    <label class="campo">
+      <span>Notas (solo las ves vos)</span>
+      <textarea name="notas" rows="2"></textarea>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="pausada"> Pausar (el cliente ve "no disponible")
+    </label>
+
+    <button class="btn btn-grande" type="submit" id="guardar">Guardar y obtener link</button>
+  </form>
+
+  <!-- LINK LISTO -->
+  <div class="tarjeta listo" id="listo" hidden>
+    <p class="etiqueta">Link de la reunión</p>
+    <p class="link" id="linkTexto"></p>
+    <div class="dos">
+      <button class="btn" type="button" id="copiar">Copiar link</button>
+      <a class="btn btn-wa" id="compartir" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    </div>
+    <a class="link-btn" id="abrir" target="_blank" rel="noopener">Ver la página →</a>
+    <p class="nota" id="respondio"></p>
+  </div>
+</main>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+<div class="velo" id="velo" hidden><span>Un momento…</span></div>
+
+</body>
+</html>
