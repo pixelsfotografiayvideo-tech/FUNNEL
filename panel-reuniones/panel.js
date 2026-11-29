@@ -179,7 +179,41 @@
     var texto = '¡Hola ' + r.nombre + '! Te dejo la página de nuestra reunión, con todos los datos y una encuesta para completar antes: ' + r.link;
     $('compartir').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
     $('respondio').textContent = r.respondio ? 'Respondió la encuesta: ' + r.respondio : 'Todavía no respondió la encuesta.';
+    $('verResp').hidden = !r.respondio;
+    $('verResp').textContent = 'Ver respuestas';
+    $('respuestas').hidden = true;
+    $('respuestas').textContent = '';
     $('listo').hidden = false;
+  }
+
+  function verRespuestas() {
+    var cont = $('respuestas');
+    if (!cont.hidden) { cont.hidden = true; $('verResp').textContent = 'Ver respuestas'; return; }
+    velo(true);
+    pedir('respuestas', { codigo: actual.codigo }).then(function (res) {
+      cont.textContent = '';
+      if (!res.items.length) {
+        var vacio = document.createElement('p');
+        vacio.className = 'nota';
+        vacio.textContent = 'No encontré las respuestas en la planilla.';
+        cont.appendChild(vacio);
+      } else {
+        var fecha = document.createElement('p');
+        fecha.className = 'resp-fecha';
+        fecha.textContent = 'Recibidas: ' + res.cuando;
+        cont.appendChild(fecha);
+        res.items.forEach(function (it) {
+          var bloque = document.createElement('div');
+          var p = document.createElement('div'); p.className = 'resp-p'; p.textContent = it.pregunta;
+          var r = document.createElement('div'); r.className = 'resp-r' + (it.respuesta ? '' : ' vacia'); r.textContent = it.respuesta || '—';
+          bloque.appendChild(p); bloque.appendChild(r);
+          cont.appendChild(bloque);
+        });
+      }
+      cont.hidden = false;
+      $('verResp').textContent = 'Ocultar respuestas';
+    }).catch(function (err) { aviso(err.message, true); })
+      .finally(function () { velo(false); });
   }
 
   function copiar() {
@@ -219,6 +253,7 @@
     $('fReunion').addEventListener('submit', guardar);
     $('fReunion').addEventListener('change', function (e) { if (e.target.name === 'modalidad') cambiarModalidad(); });
     $('copiar').addEventListener('click', copiar);
+    $('verResp').addEventListener('click', verRespuestas);
 
     if (leerClave()) cargarLista(); else mostrar('vEntrar');
   });

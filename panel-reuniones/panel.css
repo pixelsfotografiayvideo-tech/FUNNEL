@@ -63,3 +63,10 @@ textarea { resize: vertical; }
 .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222; border: 1px solid var(--gold); padding: 12px 18px; font-size: 13px; z-index: 20; max-width: 90vw; }
 .aviso.mal { border-color: #ff6b6b; }
 .velo { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 15; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; }
+
+/* respuestas del cuestionario dentro de la reunión */
+.respuestas { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); padding-top: 18px; }
+.resp-fecha { font-size: 12px; color: var(--gray); }
+.resp-p { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.resp-r { font-size: 15px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.resp-r.vacia { color: var(--gray); }
