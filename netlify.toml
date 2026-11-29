@@ -39,3 +39,16 @@
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-cache"
     X-Frame-Options = "DENY"
+
+# ═══ Reuniones de XV (agregado) ═══
+# Todas las direcciones /xv/<codigo> muestran la plantilla de XV
+[[redirects]]
+  from = "/xv/*"
+  to = "/xv/index.html"
+  status = 200
+
+[[headers]]
+  for = "/xv/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
